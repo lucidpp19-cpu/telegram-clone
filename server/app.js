@@ -3,7 +3,7 @@ require('dotenv').config()
 const express = require('express')
 const cors = require('cors')
 const cookieParser = require('cookie-parser')
-const { default: mongoose } = require('mongoose')
+const { pool } = require('./lib/db')
 const errorMiddleware = require('./middlewares/error.middleware')
 
 const app = express()
@@ -20,7 +20,8 @@ app.use(errorMiddleware)
 const bootstrap = async () => {
 	try {
 		const PORT = process.env.PORT || 6000
-		mongoose.connect(process.env.MONGO_URI).then(() => console.log('MongoDB connected'))
+		await pool.query('SELECT 1')
+		console.log('Neon connected')
 		app.listen(PORT, () => console.log(`Server is running on port ${PORT}`))
 	} catch (error) {
 		console.error(error)

@@ -1,12 +1,12 @@
-import { authOptions } from '@/lib/auth-options'
+import { auth } from '@/lib/auth'
 import { ChildProps } from '@/types'
-import { getServerSession } from 'next-auth'
+import { headers } from 'next/headers'
 import { redirect } from 'next/navigation'
 import { FC } from 'react'
 
 const Layout: FC<ChildProps> = async ({ children }) => {
-	const session = await getServerSession(authOptions)
-	if (!session) return redirect('/auth')
+	const session = await auth.api.getSession({ headers: await headers() })
+	if (!session?.user) return redirect('/auth')
 
 	return <div>{children}</div>
 }
