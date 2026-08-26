@@ -1,0 +1,8 @@
+{
+  "private": true,
+  "scripts": {
+    "build": "npm install --legacy-peer-deps --prefix client && npm --prefix client run build",
+    "dev": "npm --prefix client run dev",
+    "start": "npm --prefix client run start"
+  }
+}
